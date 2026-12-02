@@ -1,0 +1,28 @@
+
+# Android Studio
+*.iml
+.gradle/
+build/
+.idea/
+.kotlin/
+local.properties
+
+# Android build files
+*.apk
+*.aab
+
+# Firebase configuration
+google-services.json
+.firebase/
+
+# Private credentials
+.env
+*.jks
+*.keystore
+
+# Other files
+*.mp4
+debug.log
+.DS_Store
+config.bat
+node_modules/
