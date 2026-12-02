@@ -12,6 +12,8 @@
         android:orientation="vertical">
 
         <!-- TOP HEADER -->
+
+
         <com.google.android.material.appbar.MaterialToolbar
             android:id="@+id/toolbar"
             android:layout_width="match_parent"
@@ -22,17 +24,19 @@
 
             <ImageButton
                 android:id="@+id/logoutButton"
-                android:layout_width="48dp"
-                android:layout_height="48dp"
+                android:layout_width="56dp"
+                android:layout_height="56dp"
                 android:layout_gravity="end|center_vertical"
                 android:layout_marginEnd="8dp"
                 android:background="?attr/selectableItemBackgroundBorderless"
-                android:contentDescription="@string/logout"
-                android:padding="12dp"
+                android:contentDescription="Log out"
+                android:padding="8dp"
+                android:scaleType="fitCenter"
                 android:src="@drawable/ic_logout"
                 app:tint="#244F3A" />
 
         </com.google.android.material.appbar.MaterialToolbar>
+
 
         <!-- SCROLLABLE DASHBOARD -->
         <ScrollView
@@ -290,6 +294,7 @@
                 android:orientation="vertical"
                 android:gravity="center"
                 android:background="#FFFFFF">
+
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"

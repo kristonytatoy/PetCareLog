@@ -35,18 +35,23 @@ class MainActivity : AppCompatActivity() {
         const val EXTRA_PET_ID = "petId"
     }
 
-    // ON CREATE
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
 
         binding = ActivityMainBinding.inflate(layoutInflater)
         setContentView(binding.root)
 
+        // CHECK LOGGED-IN USER
         val user = auth.currentUser
 
         if (user == null) {
             openLogin()
             return
+        }
+
+        // LOGOUT BUTTON
+        binding.logoutButton.setOnClickListener {
+            showLogoutDialog()
         }
 
         // WELCOME MESSAGE
@@ -81,28 +86,17 @@ class MainActivity : AppCompatActivity() {
             )
         }
 
-        // LOGOUT BUTTON
-        binding.logoutButton.setOnClickListener {
-            showLogoutDialog()
-        }
-
         showLoading()
     }
 
-    // LOGOUT CONFIRMATION DIALOG
+    // LOGOUT CONFIRMATION
     private fun showLogoutDialog() {
-
         AlertDialog.Builder(this)
             .setTitle("Log Out")
-            .setMessage(
-                "Are you sure you want to log out of PetCareLog?"
-            )
+            .setMessage("Are you sure you want to log out of PetCareLog?")
             .setPositiveButton("Log Out") { _, _ ->
 
-                // REMOVE FIREBASE LISTENER
                 removePetListener()
-
-                // SIGN OUT
                 auth.signOut()
 
                 Toast.makeText(
@@ -111,7 +105,6 @@ class MainActivity : AppCompatActivity() {
                     Toast.LENGTH_SHORT
                 ).show()
 
-                // OPEN LOGIN SCREEN
                 openLogin()
             }
             .setNegativeButton("Cancel", null)
@@ -120,7 +113,6 @@ class MainActivity : AppCompatActivity() {
 
     // OPEN LOGIN SCREEN
     private fun openLogin() {
-
         val intent = Intent(
             this,
             LoginActivity::class.java
@@ -134,15 +126,13 @@ class MainActivity : AppCompatActivity() {
         finish()
     }
 
-    // LOAD PETS WHEN ACTIVITY STARTS
+    // LOAD PETS
     override fun onStart() {
         super.onStart()
 
         val uid = auth.currentUser?.uid ?: return
 
-        // PREVENT DUPLICATE LISTENERS
         removePetListener()
-
         listeningUid = uid
 
         val listener = object : ValueEventListener {
@@ -152,7 +142,6 @@ class MainActivity : AppCompatActivity() {
                 val pets = mutableListOf<Pair<String, Pet>>()
 
                 for (child in snapshot.children) {
-
                     val pet = child.getValue(Pet::class.java)
 
                     if (pet != null) {
@@ -186,7 +175,6 @@ class MainActivity : AppCompatActivity() {
         }
 
         petListener = listener
-
         petsRef(uid).addValueEventListener(listener)
     }
 
@@ -196,9 +184,7 @@ class MainActivity : AppCompatActivity() {
         super.onStop()
     }
 
-    // REMOVE FIREBASE PET LISTENER
     private fun removePetListener() {
-
         val listener = petListener
         val uid = listeningUid
 
@@ -286,7 +272,6 @@ class MainActivity : AppCompatActivity() {
             holder: PetViewHolder,
             position: Int
         ) {
-
             val (id, pet) = pets[position]
 
             val container =
